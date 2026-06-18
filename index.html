@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Adivina tu edad 💙</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+    background:#f8f4ef;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.app{
+    width:100%;
+    max-width:420px;
+    padding:20px;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.header h1{
+    font-size:28px;
+    margin-bottom:8px;
+}
+
+.card{
+    background:white;
+    border-radius:25px;
+    padding:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+#foto{
+    width:100%;
+    height:450px;
+    object-fit:cover;
+    border-radius:20px;
+}
+
+.card h2{
+    text-align:center;
+    margin-top:20px;
+}
+
+.opciones{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:10px;
+    margin-top:20px;
+}
+
+.opciones button{
+    border:none;
+    padding:16px;
+    border-radius:15px;
+    background:#f3ede5;
+    font-size:18px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.opciones button:hover{
+    background:#e8d9c6;
+}
+
+#resultado{
+    text-align:center;
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+    min-height:30px;
+}
+
+#siguiente{
+    width:100%;
+    margin-top:20px;
+    padding:16px;
+    border:none;
+    border-radius:15px;
+    background:#d4a373;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.final{
+    text-align:center;
+    padding:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="header">
+<h1>💙 Adivina mi edad 💙</h1>
+<p>Puntuación: <span id="puntos">0</span>/7</p>
+</div>
+
+<div class="card">
+
+<img id="foto" src="">
+
+<h2>¿Qué edad tenía aquí?</h2>
+
+<div class="opciones">
+
+<button onclick="comprobar(17)">17</button>
+<button onclick="comprobar(18)">18</button>
+<button onclick="comprobar(19)">19</button>
+<button onclick="comprobar(20)">20</button>
+<button onclick="comprobar(21)">21</button>
+<button onclick="comprobar(22)">22</button>
+
+</div>
+
+<p id="resultado"></p>
+
+<button id="siguiente" onclick="siguienteFoto()">
+Siguiente →
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const fotos = [
+    {foto:"foto1.jpg", edad:17},
+    {foto:"foto2.jpg", edad:17},
+    {foto:"foto3.jpg", edad:18},
+    {foto:"foto4.jpg", edad:19},
+    {foto:"foto5.jpg", edad:20},
+    {foto:"foto6.jpg", edad:21},
+    {foto:"foto7.jpg", edad:22}
+];
+
+// Mezclar aleatoriamente
+fotos.sort(() => Math.random() - 0.5);
+
+let indice = 0;
+let puntos = 0;
+
+// Mostrar primera foto
+document.getElementById("foto").src = fotos[0].foto;
+
+function comprobar(edad){
+
+    if(edad === fotos[indice].edad){
+
+        document.getElementById("resultado").innerHTML =
+        "✅ ¡Correcto!";
+
+        puntos++;
+
+        document.getElementById("puntos").innerHTML =
+        puntos;
+
+    }else{
+
+        document.getElementById("resultado").innerHTML =
+        "❌ Tenía " + fotos[indice].edad + " años";
+
+    }
+
+}
+
+function siguienteFoto(){
+
+    indice++;
+
+    if(indice >= fotos.length){
+
+       document.body.innerHTML = `
+<div class="final">
+
+    <h1>💙 Juego terminado 💙</h1>
+
+    <h2>${puntos}/7 aciertos</h2>
+
+    <br>
+
+    <h2 style="
+    color:#d4a373;
+    font-size:32px;
+    ">
+    Sigamos con la tradición
+    </h2>
+
+    <p style="
+    font-size:22px;
+    color:#666;
+    margin-top:20px;
+    ">
+    Próximamente en Valencia... 
+    </p>
+
+</div>
+`;
+
+        return;
+    }
+
+    document.getElementById("foto").src =
+    fotos[indice].foto;
+
+    document.getElementById("resultado").innerHTML =
+    "";
+
+}
+
+</script>
+
+</body>
+</html>
